@@ -52,8 +52,8 @@ python3 work/ggulphone-web-nampo/tools/make_prices.py --as-of 2026-12-10 --branc
 |---|---|
 | `site.name` | 지점명(헤더·푸터) |
 | `site.pageTitle` / `metaDescription` / `ogTitle` / `ogDescription` | 문서 제목·소개 |
-| `links.kakao` | 카톡 상담 `http://pf.kakao.com/_ExhFcn/chat` |
-| `links.approvalLetter` | 푸터에 놓는 사전승낙서 링크(LG유플러스·ICT마켓 인증) |
+| `links.kakao` | 카톡 상담 `http://pf.kakao.com/_VTVxkn/chat` (남포동점 = 바른커뮤니케이션 채널) |
+| `links.approvalLetter` | 푸터에 놓는 사전승낙서 링크(LG유플러스·ICT마켓 인증, 남포동점 `PRE0000193103`) |
 | `officialLinks.items[]` | 통신사 공식 **요금제·부가서비스**·공시지원금·제휴카드 링크(SKT·KT·LG U+) — `#official` 섹션 |
 | `planTable.extra` | 통신사별 요금제표에 추가로 넣을 요금제(`{ "SKT": [{"name":"...","monthly":0}] }`). 비어 있으면 `prices.json` 의 대표 요금제만 표시 |
 | `branches[]` | 이 페이지는 **남포동점 1개만** 들어 있음 (지점 선택 탭 없음) |
@@ -146,7 +146,7 @@ gh api -X POST repos/{owner}/ggulphone-web-nampo/pages -f source[branch]=main -f
 ## 8. 확인이 필요한 것
 
 - 영업시간 `10:00 – 19:00`(일요일·공휴일 방문 전 전화 안내)
-- 남포동점 전용 사전승낙서 링크가 아직 없어 푸터에 사전승낙 문구·링크를 표시하지 않았습니다. 링크가 생기면 `site.json` 의 `links.approvalLetter` 에 넣으면 푸터에 링크가 나옵니다.
+- 남포동점 사전승낙서 링크(`PRE0000193103`)는 2026-12-10에 `site.json` `links.approvalLetter`·푸터 `#approvalLink`에 반영했습니다(당근 꿀폰남포 등록 링크에서 확인).
 - 대표자명은 사업자등록증 기준 확인 후 푸터 추가 권장(현재 상호·사업자번호만)
 - 중가/저가 요금제 예시 금액(69,000 / 45,000원)은 계산기 안내용 예시이며, 실제 지원금은 상담 후 확정
 - 통신사별 요금제표는 지금은 대표 요금제 1건씩만 있습니다. 새 요금제표 파일이 오면 `site.json` 의 `planTable.extra` 에 요금제명·월 요금을 채우면 그대로 표시됩니다.
