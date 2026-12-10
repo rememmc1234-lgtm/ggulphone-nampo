@@ -112,20 +112,29 @@ def main():
         if not m or int(m.group(1).replace(",","")) <= 120000: fails.append("할부 선택 후 월 납부액이 늘지 않음")
         pg.click("#findPay button[data-key='cash']"); pg.wait_for_timeout(400)
 
-        # ── 카드 토글은 가격 유지 ───────────────────────────
-        price=pg.inner_text(".fr-price b")
-        pg.click("label.switch"); pg.wait_for_timeout(400)
-        if "제휴카드 선택 시" not in txt("#findResult"): fails.append("카드 비교 카드 없음")
-        if pg.inner_text(".fr-price b") != price: fails.append("카드 토글이 기본가 변경")
-        pg.click("label.switch"); pg.wait_for_timeout(300)
+        # ── 제휴카드: 통신사별 단말할부형/요금할인형 ─────────
+        price=pg.inner_text(".fr-price b"); total=pg.inner_text(".fr-total strong")
+        pg.select_option("#cardType", "installment"); pg.wait_for_timeout(300)
+        if len(pg.query_selector_all("#cardSelect option")) - 1 < 1: fails.append("단말할부형 카드 목록 없음")
+        pg.select_option("#cardSelect", "0"); pg.wait_for_timeout(400)
+        if pg.inner_text(".fr-price b") == price: fails.append("단말할부형 카드가 기기값을 바꾸지 않음")
+        pg.select_option("#cardType", "bill"); pg.wait_for_timeout(300)
+        pg.select_option("#cardSelect", "0"); pg.wait_for_timeout(400)
+        if "요금할인" not in txt("#findResult"): fails.append("요금할인형 카드 안내 없음")
+        if pg.inner_text(".fr-total strong") == total: fails.append("요금할인형 카드가 월 납부액을 바꾸지 않음")
+        pg.select_option("#cardType", ""); pg.wait_for_timeout(300)
 
-        # ── 선택약정: 현금완납가 + 공시지원금, 25% 할인 ────
+        # ── 선택약정: 단가표 선약 기준(출고가 − 선약 추가지원금), 25% 할인 ──
         pg.click("#findDiscount button[data-key='seonyak']"); pg.wait_for_timeout(500)
         t=txt("#findResult")
-        if "선택약정 기기값" not in t or "823,600원" not in t:
-            fails.append(f"선택약정 기기값 823,600원 아님: {t[:90]}")
-        if "90,000원" not in t: fails.append(f"25% 할인 월 요금 90,000원 아님: {t[:90]}")
+        if "선택약정 기준액" not in t: fails.append(f"KT 선택약정은 1:1 안내여야 함: {t[:90]}")
+        pg.click("#findCarrier button[data-key='LGU+']"); pg.wait_for_timeout(500)
+        t=txt("#findResult")
+        if "선택약정 기기값" not in t or "684,000원" not in t:
+            fails.append(f"LGU+ 기기변경 선택약정 기기값 684,000원 아님: {t[:90]}")
+        if "86,250원" not in t: fails.append(f"25% 할인 월 요금 86,250원 아님: {t[:90]}")
         pg.click("#findDiscount button[data-key='gongsi']"); pg.wait_for_timeout(300)
+        pg.click("#findCarrier button[data-key='KT']"); pg.wait_for_timeout(300)
 
         # ── 찾기 SK 선택 → 별도 문의 ───────────────────────
         pg.click("#findCarrier button[data-key='SKT']"); pg.wait_for_timeout(400)
