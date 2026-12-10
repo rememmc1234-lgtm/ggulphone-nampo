@@ -3,7 +3,7 @@
     "name": "꿀폰",
     "nameEn": "GGULPHONE",
     "company": "주식회사 꿀폰",
-    "slogan": "부산 남포동 · LG U+ 위탁영업점"
+    "slogan": "부산 남포동 · 바른 커뮤니케이션"
   },
   "site": {
     "id": "nampo",
@@ -173,7 +173,6 @@
     "lowMonthly": 45000
   },
   "operator": {
-    "businessName": "주식회사 꿀폰",
-    "license": "LG유플러스 위탁영업점"
+    "businessName": "주식회사 꿀폰"
   }
 }
