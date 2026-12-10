@@ -14,8 +14,9 @@
     "ogDescription": "공통지원금·매장 추가지원금·요금제 조건까지 그대로 보여드립니다. 부산 남포동점."
   },
   "links": {
-    "kakao": "http://pf.kakao.com/_ExhFcn/chat",
-    "kakaoChannel": "http://pf.kakao.com/_ExhFcn"
+    "kakao": "http://pf.kakao.com/_VTVxkn/chat",
+    "kakaoChannel": "http://pf.kakao.com/_VTVxkn",
+    "approvalLetter": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000193103&YN=1"
   },
   "officialLinks": {
     "items": [

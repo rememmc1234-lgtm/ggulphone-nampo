@@ -33,8 +33,21 @@ def main():
     for f in ["index.html", "prices.json", "site.json", "assets/js/app.js", "assets/js/quote.js"]:
         txt = open(os.path.join(ROOT, f), encoding="utf-8").read()
         if "최종 기준" in txt or "최종 금액" in txt: fails.append(f"{f} 에 시세 최종 금액 문구 남음")
-        if "사전승낙" in txt and f.split("/")[0] != "assets": fails.append(f"{f} 에 '사전승낙' 문구 남음")
         if "페이백" in txt or "최저가" in txt: fails.append(f"{f} 에 금지어(페이백/최저가)")
+
+    # ── 사전승낙서: 남포점 실제 링크(PRE0000193103)만 허용 ──
+    for f in ["prices.json", "assets/js/quote.js"]:
+        if "사전승낙" in open(os.path.join(ROOT, f), encoding="utf-8").read():
+            fails.append(f"{f} 에 '사전승낙' 문구 남음")
+    idx = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    if "PRECON_REQ_ID=PRE0000193103" not in idx: fails.append("index.html 에 남포 사전승낙서 링크 없음")
+    if "PRE0000196439" in idx: fails.append("index.html 에 서대신동 사전승낙서 링크")
+    sj = json.load(open(os.path.join(ROOT, "site.json"), encoding="utf-8"))
+    if "PRE0000193103" not in (sj.get("links", {}).get("approvalLetter") or ""):
+        fails.append("site.json links.approvalLetter 없음(남포 사전승낙서)")
+    if "_VTVxkn" not in (sj.get("links", {}).get("kakao") or ""):
+        fails.append("site.json 카톡 링크가 남포 채널(_VTVxkn) 아님")
+    if "_ExhFcn" in idx: fails.append("index.html 에 서대신 카톡 채널(_ExhFcn) 남음")
 
     httpd, port = serve(); url=f"http://127.0.0.1:{port}/index.html"
     with sync_playwright() as pw:
@@ -93,8 +106,18 @@ def main():
                      "www.lguplus.com", "www.lguplus.com/benefit-affiliate/card-discount"]:
             if not any(need in l for l in links): fails.append(f"공식 링크 누락: {need}")
 
-        # ── 사전승낙 문구 없음 / 알뜰폰 문의 ──────────────
-        if "사전승낙" in body: fails.append("본문에 사전승낙 문구 남음")
+        # ── 사전승낙서 링크(남포 실제 링크) / 알뜰폰 문의 ──
+        al = pg.query_selector("#approvalLink")
+        if not al: fails.append("푸터 사전승낙서 링크 없음")
+        else:
+            href = al.get_attribute("href") or ""
+            if "PRE0000193103" not in href: fails.append(f"사전승낙서 링크 href 아님: {href[:70]}")
+            if not al.is_visible(): fails.append("사전승낙서 링크 숨김")
+            if "사전승낙서" not in al.inner_text(): fails.append("사전승낙서 링크 문구 아님")
+        kakaos = pg.eval_on_selector_all("[data-kakao]", "els => els.map(a => a.href)")
+        if not kakaos: fails.append("카톡 상담 버튼 없음")
+        for k in kakaos:
+            if "_VTVxkn" not in k: fails.append(f"카톡 링크가 남포 채널 아님: {k}")
         if "알뜰폰" not in body: fails.append("알뜰폰 개통 문의 안내 없음")
 
         # ── 검색: KT 기기변경 기준 ──────────────────────────
