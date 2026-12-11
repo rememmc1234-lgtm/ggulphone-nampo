@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: http://3.38.23.27/nampo/sitemap.xml
+Sitemap: https://bareun.o-r.kr/nampo/sitemap.xml
