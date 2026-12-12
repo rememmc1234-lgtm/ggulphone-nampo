@@ -17,7 +17,7 @@
     "kakao": "http://pf.kakao.com/_VTVxkn/chat",
     "kakaoChannel": "http://pf.kakao.com/_VTVxkn",
     "approvalLetter": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000193103&YN=1",
-    "form": ""
+    "form": "https://smore.im/form/OlQpFmQtYb"
   },
   "officialLinks": {
     "items": [
@@ -126,6 +126,7 @@
         "SKT"
       ],
       "skNote": "",
+      "ceo": "신동훈",
       "opened": "2020-05-20"
     }
   ],
