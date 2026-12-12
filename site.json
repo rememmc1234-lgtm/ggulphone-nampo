@@ -16,7 +16,8 @@
   "links": {
     "kakao": "http://pf.kakao.com/_VTVxkn/chat",
     "kakaoChannel": "http://pf.kakao.com/_VTVxkn",
-    "approvalLetter": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000193103&YN=1"
+    "approvalLetter": "https://ictmarket.or.kr:8443/precon/pop_CertIcon.do?PRECON_REQ_ID=PRE0000193103&YN=1",
+    "form": ""
   },
   "officialLinks": {
     "items": [
@@ -101,7 +102,7 @@
       "short": "남포동",
       "label": "2호점",
       "address": "부산광역시 중구 구덕로 68",
-      "addressExtra": "남포동5가",
+      "addressExtra": "남포동5가 1층",
       "phone": "050406527022",
       "phoneDisplay": "0504-0652-7022",
       "hours": "매일 10:00 – 19:00",
@@ -124,7 +125,8 @@
       "blocked": [
         "SKT"
       ],
-      "skNote": ""
+      "skNote": "",
+      "opened": "2020-05-20"
     }
   ],
   "benefits": [
