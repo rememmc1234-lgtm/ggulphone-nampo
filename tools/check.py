@@ -88,7 +88,7 @@ def main():
         cards = pg.query_selector_all("#planCards .plan-card")
         if len(cards) != 2: fails.append(f"요금제 카드 2개 아님: {len(cards)}")
         pt = txt("#planCards")
-        for need in ["초이스더블 120", "120,000원", "플러스플랜125", "125,000원"]:
+        for need in ["초이스더블 120", "120,000원", "데이터플랜MAX", "85,000원", "플러스플랜95", "95,000원"]:
             if need not in pt: fails.append(f"요금제표에 '{need}' 없음")
         if "베스트109" in pt or "SKT" in pt: fails.append("요금제표에 SK 노출")
         if "요금제 유지 조건" in pt or "지원금" in pt: fails.append("요금제표에 정책 문구")
